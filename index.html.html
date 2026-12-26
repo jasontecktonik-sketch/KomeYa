@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KomeYa - Come sano en tus huecos libres</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ECFDF5',
+                            100: '#D1FAE5',
+                            500: '#10B981', // Verde esmeralda principal
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        accent: {
+                            50: '#FFFBEB',
+                            100: '#FEF3C7',
+                            500: '#F59E0B', // Ámbar cálido
+                            600: '#D97706',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(16, 185, 129, 0.12), 0 4px 6px -4px rgba(0, 0, 0, 0.05)',
+                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.06)',
+                        'nav': '0 -4px 20px rgba(15, 23, 42, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #E2E8F0;
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 24px 24px;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Ocultar scrollbar manteniendo el desplazamiento */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Animaciones fluidas */
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tab-content {
+            animation: fadeInSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 0.4; }
+            100% { transform: scale(0.95); opacity: 0.8; }
+        }
+
+        .ai-loading-pulse {
+            animation: pulse-ring 1.5s infinite ease-in-out;
+        }
+
+        /* Estilo personalizado para toggle switches */
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #10B981;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #10B981;
+        }
+        
+        /* Checkmark animado */
+        .custom-checkbox:checked + label .check-box {
+            background-color: #10B981;
+            border-color: #10B981;
+        }
+        .custom-checkbox:checked + label .check-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .custom-checkbox:checked + label .item-text {
+            text-decoration: line-through;
+            color: #94A3B8;
+        }
+
+        /* Marco de smartphone para escritorio */
+        @media (min-width: 640px) {
+            .phone-frame {
+                width: 410px;
+                height: 850px;
+                border-radius: 44px;
+                border: 12px solid #0F172A;
+                box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(255,255,255,0.1) inset;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:p-6">
+
+    <!-- Contenedor principal Mobile-First / Marco Smartphone -->
+    <div class="phone-frame w-full h-screen sm:h-[850px] bg-[#F8FAFC] flex flex-col relative overflow-hidden sm:rounded-[32px]">
+        
+        <!-- Notch simulado solo en vista escritorio -->
+        <div class="hidden sm:flex justify-center pt-2 pb-1 bg-white z-30">
+            <div class="w-28 h-5 bg-[#0F172A] rounded-full flex items-center justify-end px-3">
+                <div class="w-2.5 h-2.5 rounded-full bg-slate-800 border border-slate-700"></div>
+            </div>
+        </div>
+
+        <!-- Header Superior con Marca KomeYa -->
+        <header class="bg-white/95 backdrop-blur-md px-5 pt-3 pb-3 border-b border-slate-100 flex items-center justify-between z-20 sticky top-0">
+            <div class="flex items-center gap-2.5">
+                <!-- Logotipo Minimalista KomeYa (Bowl + Hoja + Reloj) -->
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center shadow-md shadow-brand-500/25">
+                    <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Bowl -->
+                        <path d="M4 12h16a8 8 0 0 1-16 0Z" fill="rgba(255,255,255,0.2)"/>
+                        <!-- Hoja -->
+                        <path d="M12 12c0-3 2-5.5 5-6-1 3.5-2.5 5.5-5 6Z" fill="#FEF3C7" stroke="#FEF3C7"/>
+                        <!-- Manecilla de reloj exprés -->
+                        <path d="M9 15.5h3v-2" stroke="white" stroke-width="1.8"/>
+                        <circle cx="8" cy="7" r="1.5" fill="white" stroke="none"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-display font-extrabold text-xl tracking-tight text-slate-900 leading-none">
+                        Kome<span class="text-brand-500">Ya</span>
+                    </h1>
+                    <p class="text-[11px] font-medium text-slate-500 mt-0.5">Come sano en tus huecos libres</p>
+                </div>
+            </div>
+
+            <!-- Badge de Perfil -->
+            <div class="flex items-center gap-2 bg-slate-50 border border-slate-200/80 py-1 px-2.5 rounded-full">
+                <div class="w-6 h-6 rounded-full bg-brand-100 text-brand-700 font-bold text-xs flex items-center justify-center">
+                    JW
+                </div>
+                <span class="text-xs font-semibold text-slate-700 hidden xs:inline">UTPL</span>
+            </div>
+        </header>
+
+        <!-- Notificación Toast Flotante -->
+        <div id="toast" class="fixed sm:absolute top-20 left-1/2 -translate-x-1/2 w-[90%] max-w-[350px] bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3 z-50 transition-all duration-300 opacity-0 pointer-events-none -translate-y-4">
+            <div id="toast-icon" class="w-6 h-6 rounded-full bg-brand-500 flex items-center justify-center shrink-0">
+                <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <p id="toast-message" class="text-xs font-medium leading-snug"></p>
+        </div>
+
+        <!-- Overlay de Carga IA -->
+        <div id="ai-overlay" class="absolute inset-0 bg-white/95 backdrop-blur-sm z-40 flex flex-col items-center justify-center p-8 text-center hidden">
+            <div class="relative w-24 h-24 mb-6 flex items-center justify-center">
+                <div class="absolute inset-0 rounded-full bg-brand-100 ai-loading-pulse"></div>
+                <div class="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center shadow-lg">
+                    <svg class="w-8 h-8 text-white animate-spin" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </div>
+            </div>
+            <h3 class="font-display font-bold text-xl text-slate-900 mb-2">KomeYa IA procesando...</h3>
+            <p id="ai-status-text" class="text-sm text-slate-500 max-w-xs">Cruzando tus huecos libres de clase con los ingredientes de tu despensa...</p>
+        </div>
+
+        <!-- Área Principal de Contenido con Scroll -->
+        <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-24">
+
+            <!-- ========================================== -->
+            <!-- MÓDULO 1: INICIO / HORARIO Y DESPENSA      -->
+            <!-- ========================================== -->
+            <section id="tab-home" class="tab-content space-y-5">
+                <!-- Tarjeta de Perfil y Saludo -->
+                <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-[20px] p-5 text-white shadow-soft relative overflow-hidden">
+                    <div class="absolute -right-6 -top-6 w-28 h-28 bg-brand-500/20 rounded-full blur-xl"></div>
+                    <div class="flex items-start justify-between relative z-10">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-medium text-brand-100 mb-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-400"></span>
+                                Derecho • UTPL
+                            </span>
+                            <h2 class="font-display font-bold text-xl">¡Hola, Jason Wachapa!</h2>
+                            <p class="text-xs text-slate-300 mt-1">Organicemos tus comidas exprés para esta semana sin gastar de más.</p>
+                        </div>
+                        <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-lg font-display font-bold shrink-0">
+                            JW
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección: Tu Horario (Huecos Libres) -->
+                <div class="bg-white rounded-[20px] p-4 shadow-card border border-slate-100">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-accent-50 text-accent-600 flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <h3 class="font-display font-bold text-sm text-slate-900">Tus Huecos Libres</h3>
+                        </div>
+                        <button onclick="toggleAddScheduleModal()" class="text-xs font-semibold text-brand-600 hover:text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg transition-colors">
+                            + Agregar
+                        </button>
+                    </div>
+                    
+                    <div id="schedule-list" class="space-y-2">
+                        <!-- Renderizado dinámicamente con JS -->
+                    </div>
+
+                    <!-- Formulario inline para agregar hueco libre -->
+                    <div id="add-schedule-form" class="hidden mt-3 pt-3 border-t border-slate-100 space-y-2">
+                        <div class="grid grid-cols-3 gap-2">
+                            <select id="sched-day" class="text-xs bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 focus:outline-none focus:border-brand-500">
+                                <option value="Lunes">Lunes</option>
+                                <option value="Martes">Martes</option>
+                                <option value="Miércoles">Miércoles</option>
+                                <option value="Jueves">Jueves</option>
+                                <option value="Viernes">Viernes</option>
+                            </select>
+                            <input id="sched-start" type="time" value="12:30" class="text-xs bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 focus:outline-none focus:border-brand-500">
+                            <input id="sched-end" type="time" value="13:45" class="text-xs bg-slate-50 border border-slate-200 rounded-xl px-2 py-2 focus:outline-none focus:border-brand-500">
+                        </div>
+                        <input id="sched-desc" type="text" placeholder="Ej: Próxima clase: Derecho Procesal" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:border-brand-500">
+                        <div class="flex gap-2">
+                            <button onclick="saveScheduleSlot()" class="flex-1 bg-slate-900 text-white text-xs font-semibold py-2 rounded-xl hover:bg-slate-800 transition">Guardar hueco</button>
+                            <button onclick="toggleAddScheduleModal()" class="px-3 bg-slate-100 text-slate-600 text-xs font-semibold py-2 rounded-xl hover:bg-slate-200 transition">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sección: ¿Qué tienes en casa? (Despensa) -->
+                <div class="bg-white rounded-[20px] p-4 shadow-card border border-slate-100">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                            </div>
+                            <h3 class="font-display font-bold text-sm text-slate-900">¿Qué tienes en casa?</h3>
+                        </div>
+                        <span id="pantry-count" class="text-[11px] font-semibold text-brand-600 bg-brand-50 px-2 py-0.5 rounded-full">6 activos</span>
+                    </div>
+
+                    <!-- Chips interactivos -->
+                    <div id="pantry-chips" class="flex flex-wrap gap-2 mb-3">
+                        <!-- Renderizado dinámicamente -->
+                    </div>
+
+                    <!-- Input para agregar ingrediente -->
+                    <div class="flex gap-2 mt-2">
+                        <input id="new-ingredient-input" type="text" placeholder="Ej: Queso, espinaca, pollo..." 
+                            onkeypress="if(event.key==='Enter') addCustomIngredient()"
+                            class="flex-1 text-xs bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 transition">
+                        <button onclick="addCustomIngredient()" class="bg-brand-500 hover:bg-brand-600 text-white px-3.5 rounded-xl font-bold text-sm transition shadow-sm flex items-center justify-center">
+                            +
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sección: Filtros Rápidos -->
+                <div class="bg-white rounded-[20px] p-4 shadow-card border border-slate-100 space-y-3">
+                    <h3 class="font-display font-bold text-sm text-slate-900 mb-1">Filtros Rápidos</h3>
+                    
+                    <label class="flex items-center justify-between cursor-pointer py-1">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-base">⏱️</span>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-800">Menos de 15 min</p>
+                                <p class="text-[11px] text-slate-400">Preparación exprés para tus huecos</p>
+                            </div>
+                        </div>
+                        <input type="checkbox" checked class="sr-only peer" id="filter-fast">
+                        <div class="w-10 h-5 bg-slate-200 rounded-full peer peer-checked:bg-brand-500 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+                    </label>
+
+                    <label class="flex items-center justify-between cursor-pointer py-1 border-t border-slate-50 pt-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-base">💸</span>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-800">Económico (&lt; $2.00)</p>
+                                <p class="text-[11px] text-slate-400">Ajustado a presupuesto estudiantil</p>
+                            </div>
+                        </div>
+                        <input type="checkbox" checked class="sr-only peer" id="filter-cheap">
+                        <div class="w-10 h-5 bg-slate-200 rounded-full peer peer-checked:bg-brand-500 relative transition-colors after:content-[''] after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+                    </label>
+
+                    <label class="flex items-center justify-between cursor-pointer py-1 border-t border-slate-50 pt-3">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-base">🍳</span>
+                            <div>
+                                <p class="text-xs font-semibold text-slate-800">Un solo sartén</p>
+                                <p class="text-[11px] text-slate-400">Cero estrés lavando platos</p>
+                            </div>
+                        </div>
+                        <input type="checkbox" checked class="sr-only peer" id="filter-pan">
+                        <div class="w-10 h-5 bg-slate-200 rounded-full peer peer-checked:bg-brand-500 relative transition-colors after:content-[''] after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
+                    </label>
+                </div>
+
+                <!-- Botón Principal Generar Menú con IA -->
+                <button onclick="generateAIMenu()" class="w-full py-4 rounded-[20px] bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-display font-bold text-sm shadow-lg shadow-brand-500/30 flex items-center justify-center gap-2 transition-all active:scale-[0.98]">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    Generar Menú Semanal con IA
+                </button>
+            </section>
+
+
+            <!-- ========================================== -->
+            <!-- MÓDULO 2: MENÚ SEMANAL (GENERADO POR IA)   -->
+            <!-- ========================================== -->
+            <section id="tab-menu" class="tab-content hidden space-y-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-slate-900">Tu Menú Semanal</h2>
+                        <p class="text-xs text-slate-500">Adaptado a tus huecos y despensa</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 text-[11px] font-bold">
+                        ✨ IA Activa
+                    </span>
+                </div>
+
+                <!-- Contenedor de tarjetas de Lunes a Viernes -->
+                <div id="menu-cards-container" class="space-y-3.5">
+                    <!-- Renderizado dinámicamente -->
+                </div>
+            </section>
+
+
+            <!-- ========================================== -->
+            <!-- MÓDULO 3: COCINA EXPRÉS (ASISTENTE <15 MIN)-->
+            <!-- ========================================== -->
+            <section id="tab-cook" class="tab-content hidden space-y-4">
+                <!-- Header de Receta Activa -->
+                <div class="bg-white rounded-[20px] p-5 shadow-card border border-slate-100">
+                    <div class="flex items-center justify-between mb-2">
+                        <span id="cook-day-badge" class="text-[11px] font-bold uppercase tracking-wider text-accent-600 bg-accent-50 px-2.5 py-1 rounded-full">
+                            Lunes • 12:30 - 13:45
+                        </span>
+                        <span id="cook-cost-badge" class="text-xs font-bold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-full">
+                            $1.20
+                        </span>
+                    </div>
+                    <h2 id="cook-title" class="font-display font-extrabold text-xl text-slate-900 leading-tight mt-2">
+                        Arroz Express con Atún y Vegetales Saltados
+                    </h2>
+                    <div class="flex items-center gap-3 mt-3 text-xs text-slate-500 font-medium">
+                        <span class="flex items-center gap-1">⏱️ <span id="cook-time-label">12 min</span></span>
+                        <span>•</span>
+                        <span>🍳 1 sartén</span>
+                        <span>•</span>
+                        <span id="cook-calories-label">🔥 410 kcal</span>
+                    </div>
+                </div>
+
+                <!-- Temporizador Interactivo -->
+                <div class="bg-slate-900 rounded-[20px] p-5 text-white shadow-soft text-center relative overflow-hidden">
+                    <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400 mb-1">Temporizador Exprés</p>
+                    <div id="timer-display" class="font-display font-extrabold text-5xl tracking-tight my-2 tabular-nums">
+                        12:00
+                    </div>
+
+                    <!-- Barra de Progreso -->
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden my-4">
+                        <div id="timer-progress" class="h-full bg-gradient-to-r from-brand-500 to-accent-500 transition-all duration-1000" style="width: 100%;"></div>
+                    </div>
+
+                    <!-- Controles -->
+                    <div class="flex items-center justify-center gap-3 mt-2">
+                        <button id="btn-timer-toggle" onclick="toggleTimer()" class="flex-1 bg-brand-500 hover:bg-brand-600 text-white font-display font-bold text-sm py-3 rounded-xl transition flex items-center justify-center gap-2">
+                            <svg id="timer-icon-play" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <span id="timer-btn-text">Iniciar</span>
+                        </button>
+                        <button onclick="resetTimer()" class="px-4 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm rounded-xl transition">
+                            Reiniciar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ingredientes -->
+                <div class="bg-white rounded-[20px] p-4 shadow-card border border-slate-100">
+                    <h3 class="font-display font-bold text-sm text-slate-900 mb-2.5">Ingredientes medidos</h3>
+                    <ul id="cook-ingredients" class="grid grid-cols-1 gap-1.5 text-xs text-slate-600">
+                        <!-- Renderizado dinámicamente -->
+                    </ul>
+                </div>
+
+                <!-- Pasos Cronometrados -->
+                <div class="bg-white rounded-[20px] p-4 shadow-card border border-slate-100">
+                    <h3 class="font-display font-bold text-sm text-slate-900 mb-3">Preparación paso a paso</h3>
+                    <div id="cook-steps" class="space-y-3">
+                        <!-- Renderizado dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Tip KomeYa de Limpieza -->
+                <div class="bg-accent-50 border border-accent-200/80 rounded-[20px] p-4 flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-xl bg-accent-500 text-white flex items-center justify-center shrink-0 text-sm">
+                        💡
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold text-accent-900">Tip KomeYa</p>
+                        <p class="text-xs text-accent-800 mt-0.5 leading-relaxed">Lava el sartén en 1 minuto con agua tibia apenas sirvas tu plato para no acumular loza al regresar de clases.</p>
+                    </div>
+                </div>
+
+                <!-- Botón Finalizar Comida -->
+                <button onclick="completeMeal()" class="w-full py-4 rounded-[20px] bg-brand-500 hover:bg-brand-600 text-white font-display font-bold text-sm shadow-lg shadow-brand-500/25 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+                    <span>✅ ¡Listo para comer y volver a clase!</span>
+                </button>
+            </section>
+
+
+            <!-- ========================================== -->
+            <!-- MÓDULO 4: COMPRAS Y BIENESTAR (IMPACTO)    -->
+            <!-- ========================================== -->
+            <section id="tab-impact" class="tab-content hidden space-y-4">
+                <div>
+                    <h2 class="font-display font-bold text-lg text-slate-900">Compras y Bienestar</h2>
+                    <p class="text-xs text-slate-500">Tu impacto semanal en salud y bolsillo</p>
+                </div>
+
+                <!-- Tablero de Impacto Semanal -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-white rounded-[20px] p-4 shadow-card border border-slate-100">
+                        <div class="w-8 h-8 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-2">
+                            💰
+                        </div>
+                        <p class="text-[11px] font-medium text-slate-500">Dinero ahorrado</p>
+                        <p id="stat-money-saved" class="font-display font-extrabold text-2xl text-slate-900 mt-0.5">$18.00</p>
+                        <p class="text-[10px] font-semibold text-brand-600 mt-1">vs comer fuera</p>
+                    </div>
+
+                    <div class="bg-white rounded-[20px] p-4 shadow-card border border-slate-100">
+                        <div class="w-8 h-8 rounded-xl bg-accent-50 text-accent-600 flex items-center justify-center mb-2">
+                            ⏱️
+                        </div>
+                        <p class="text-[11px] font-medium text-slate-500">Tiempo ahorrado</p>
+                        <p id="stat-time-saved" class="font-display font-extrabold text-2xl text-slate-900 mt-0.5">5.0 hrs</p>
+                        <p class="text-[10px] font-semibold text-accent-600 mt-1">esta semana</p>
+                    </div>
+                </div>
+
+                <!-- Barra de Energía y Descanso -->
+                <div class="bg-white rounded-[20px] p-4 shadow-card border border-slate-100">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <span class="text-base">⚡</span>
+                            <h3 class="font-display font-bold text-sm text-slate-900">Energía y Descanso</h3>
+                        </div>
+                        <span id="stat-energy-pct" class="text-xs font-extrabold text-brand-600">+35%</span>
+                    </div>
+                    <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                        <div id="stat-energy-bar" class="h-full bg-gradient-to-r from-brand-500 to-emerald-400 rounded-full transition-all duration-500" style="width: 78%;"></div>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-2">
+                        Comidas completadas esta semana: <strong id="stat-meals-done" class="text-slate-800">3</strong>. Menos comida ultraprocesada = mejor enfoque en clases.
+                    </p>
+                </div>
+
+                <!-- Lista de Compras Económica (Precios Ecuador) -->
+                <div class="bg-white rounded-[20px] p-4 shadow-card border border-slate-100">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h3 class="font-display font-bold text-sm text-slate-900">Lista de Compras (EC)</h3>
+                            <p class="text-[11px] text-slate-400">Precios referenciales de tienda</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[10px] text-slate-400 font-medium">Total estimado</p>
+                            <p id="shopping-total" class="font-display font-extrabold text-sm text-brand-600">$9.50</p>
+                        </div>
+                    </div>
+
+                    <div id="shopping-list-container" class="space-y-2.5">
+                        <!-- Renderizado dinámicamente -->
+                    </div>
+
+                    <!-- Formulario para agregar nuevo producto a la lista de compras -->
+                    <div class="mt-3 pt-3 border-t border-slate-100 flex gap-2">
+                        <input id="new-shop-name" type="text" placeholder="Ej: Aguacate, leche..." class="flex-1 text-xs bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:border-brand-500">
+                        <input id="new-shop-price" type="number" step="0.10" min="0.10" placeholder="$0.00" class="w-20 text-xs bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 focus:outline-none focus:border-brand-500">
+                        <button onclick="addShoppingItem()" class="bg-brand-500 hover:bg-brand-600 text-white px-3 rounded-xl font-bold text-sm transition">+</button>
+                    </div>
+                    
+                    <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="text-slate-500 font-medium">Pendiente por comprar:</span>
+                        <span id="shopping-remaining" class="font-bold text-slate-900">$9.50</span>
+                    </div>
+                </div>
+
+                <!-- Botón Resumen Motivacional -->
+                <button onclick="showWeeklyMotivation()" class="w-full py-3.5 rounded-[20px] bg-slate-900 hover:bg-slate-800 text-white font-display font-bold text-xs flex items-center justify-center gap-2 transition">
+                    <span>🌟 Ver resumen motivacional de la semana</span>
+                </button>
+            </section>
+
+        </main>
+
+        <!-- Barra de Navegación Inferior -->
+        <nav class="bg-white/95 backdrop-blur-md border-t border-slate-100 px-3 pt-2 pb-4 sm:pb-3 flex items-center justify-around shadow-nav z-30 sticky bottom-0">
+            <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-brand-600 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                <span class="text-[10px] font-bold">Inicio</span>
+            </button>
+
+            <button onclick="switchTab('menu')" id="nav-menu" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-slate-400 hover:text-slate-600 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                <span class="text-[10px] font-semibold">Menú</span>
+            </button>
+
+            <button onclick="switchTab('cook')" id="nav-cook" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-slate-400 hover:text-slate-600 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span class="text-[10px] font-semibold">Cocinar</span>
+            </button>
+
+            <button onclick="switchTab('impact')" id="nav-impact" class="nav-btn flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-slate-400 hover:text-slate-600 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                <span class="text-[10px] font-semibold">Compras</span>
+            </button>
+        </nav>
+
+        <!-- Modal de Resumen Motivacional -->
+        <div id="motivation-modal" class="absolute inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-5 hidden">
+            <div class="bg-white rounded-[24px] p-6 w-full max-w-xs text-center shadow-2xl tab-content">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center text-2xl mb-4">
+                    🎉
+                </div>
+                <h3 class="font-display font-extrabold text-lg text-slate-900">¡Excelente ritmo, Jason!</h3>
+                <p id="motivation-text" class="text-xs text-slate-600 mt-2 leading-relaxed">
+                    Esta semana lograste evitar comida chatarra entre clases, ahorrando <strong>$18.00</strong> y recuperando <strong>5 horas</strong> para estudiar Derecho o descansar.
+                </p>
+                <button onclick="closeMotivationModal()" class="w-full mt-5 py-3 rounded-xl bg-brand-500 text-white font-display font-bold text-sm hover:bg-brand-600 transition">
+                    Seguir así
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ==========================================
+        // ESTADO GLOBAL DE LA APLICACIÓN + LOCALSTORAGE
+        // ==========================================
+        const STORAGE_KEY = 'komeya_app_state_v1';
+
+        const defaultState = {
+            schedule: [
+                { id: 1, day: 'Lunes', start: '12:30', end: '13:45', desc: 'Entre Derecho Penal y Civil' },
+                { id: 2, day: 'Miércoles', start: '13:00', end: '14:15', desc: 'Antes de Prácticas Preprofesionales' },
+                { id: 3, day: 'Viernes', start: '12:00', end: '13:30', desc: 'Hueco libre al mediodía' }
+            ],
+            pantry: [
+                { name: 'Arroz', active: true },
+                { name: 'Atún', active: true },
+                { name: 'Huevo', active: true },
+                { name: 'Avena', active: true },
+                { name: 'Tomate', active: true },
+                { name: 'Cebolla', active: true },
+                { name: 'Espinaca', active: false },
+                { name: 'Verduras congeladas', active: true },
+                { name: 'Pasta', active: false },
+                { name: 'Aguacate', active: false },
+                { name: 'Plátano', active: true },
+                { name: 'Lentejas', active: false }
+            ],
+            filters: {
+                fast: true,
+                cheap: true,
+                pan: true
+            },
+            recipesPool: {
+                Lunes: [
+                    {
+                        title: 'Arroz express con atún y vegetales',
+                        time: 12,
+                        cost: 1.20,
+                        difficulty: 'Muy baja',
+                        calories: '410 kcal',
+                        tags: ['Alto en proteína', '1 sartén'],
+                        ingredients: ['Arroz', 'Atún', 'Cebolla', 'Tomate'],
+                        steps: [
+                            { title: 'Sofrito base', desc: 'Calienta el sartén y sofríe la cebolla y el tomate con sal por 4 minutos.', time: '4 min' },
+                            { title: 'Mezcla proteica', desc: 'Agrega el atún escurrido y el arroz cocido. Saltea a fuego medio removiendo bien.', time: '4 min' },
+                            { title: 'Toque final', desc: 'Ajusta condimentos, sirve caliente y disfruta antes de tu clase.', time: '4 min' }
+                        ]
+                    },
+                    {
+                        title: 'Sartén de huevo, tomate y arroz',
+                        time: 10,
+                        cost: 0.95,
+                        difficulty: 'Muy baja',
+                        calories: '380 kcal',
+                        tags: ['Ultra rápido', 'Económico'],
+                        ingredients: ['Huevo', 'Tomate', 'Arroz', 'Cebolla'],
+                        steps: [
+                            { title: 'Preparar base', desc: 'Saltea tomate y cebolla hasta que suelten jugo.', time: '3 min' },
+                            { title: 'Cocinar huevos', desc: 'Incorpora los 2 huevos batidos y revuelve suavemente.', time: '4 min' },
+                            { title: 'Integrar', desc: 'Agrega el arroz, calienta todo junto y sirve.', time: '3 min' }
+                        ]
+                    }
+                ],
+                Martes: [
+                    {
+                        title: 'Tortilla de avena y espinaca con huevo',
+                        time: 10,
+                        cost: 0.85,
+                        difficulty: 'Baja',
+                        calories: '360 kcal',
+                        tags: ['Energía limpia', 'Económico'],
+                        ingredients: ['Avena', 'Huevo', 'Espinaca'],
+                        steps: [
+                            { title: 'Mezclar', desc: 'Bate 2 huevos con ½ taza de avena y espinaca picada.', time: '3 min' },
+                            { title: 'Cocinar lado A', desc: 'Vierte en sartén caliente engrasado y tapa.', time: '4 min' },
+                            { title: 'Voltear y servir', desc: 'Voltea con cuidado, dora por el otro lado y listo.', time: '3 min' }
+                        ]
+                    },
+                    {
+                        title: 'Sándwich integral de atún y aguacate',
+                        time: 8,
+                        cost: 1.35,
+                        difficulty: 'Muy baja',
+                        calories: '390 kcal',
+                        tags: ['Sin cocción larga', 'Proteico'],
+                        ingredients: ['Atún', 'Aguacate', 'Tomate', 'Cebolla'],
+                        steps: [
+                            { title: 'Picar y aplastar', desc: 'Aplasta el aguacate con un tenedor y mezcla con atún escurrido.', time: '3 min' },
+                            { title: 'Armar relleno', desc: 'Añade rodajas finas de tomate, cebolla y una pizca de sal.', time: '3 min' },
+                            { title: 'Servir', desc: 'Coloca en pan integral o tostado y lleva listo para salir.', time: '2 min' }
+                        ]
+                    }
+                ],
+                Miércoles: [
+                    {
+                        title: 'Pasta rápida con tomate y lentejas',
+                        time: 14,
+                        cost: 1.15,
+                        difficulty: 'Baja',
+                        calories: '450 kcal',
+                        tags: ['Energía para prácticas', 'Saciante'],
+                        ingredients: ['Pasta', 'Tomate', 'Lentejas', 'Cebolla'],
+                        steps: [
+                            { title: 'Cocción rápida', desc: 'Hierve la pasta en agua con sal hasta que esté al dente.', time: '6 min' },
+                            { title: 'Salsa exprés', desc: 'En el sartén sofríe cebolla, tomate y lentejas cocidas.', time: '4 min' },
+                            { title: 'Mezclar', desc: 'Incorpora la pasta, mezcla bien y sirve caliente.', time: '4 min' }
+                        ]
+                    },
+                    {
+                        title: 'Arroz chaufa estudiantil',
+                        time: 12,
+                        cost: 1.15,
+                        difficulty: 'Baja',
+                        calories: '420 kcal',
+                        tags: ['1 sartén', 'Rinde bastante'],
+                        ingredients: ['Arroz', 'Huevo', 'Cebolla'],
+                        steps: [
+                            { title: 'Huevo revuelto', desc: 'Fríe rápidamente los huevos batidos en el sartén y reserva.', time: '3 min' },
+                            { title: 'Saltear arroz', desc: 'Saltea cebolla y arroz a fuego alto con un toque de salsa de soya.', time: '5 min' },
+                            { title: 'Unir todo', desc: 'Agrega el huevo picado, mezcla y sirve.', time: '4 min' }
+                        ]
+                    }
+                ],
+                Jueves: [
+                    {
+                        title: 'Ensalada tibia de huevo y arroz',
+                        time: 10,
+                        cost: 1.00,
+                        difficulty: 'Muy baja',
+                        calories: '350 kcal',
+                        tags: ['Ligero', 'Sin pesadez'],
+                        ingredients: ['Huevo', 'Arroz', 'Verduras congeladas'],
+                        steps: [
+                            { title: 'Saltear verduras', desc: 'Saltea las verduras congeladas hasta que estén tiernas.', time: '4 min' },
+                            { title: 'Integrar arroz', desc: 'Añade el arroz y mezcla con limón y sal.', time: '3 min' },
+                            { title: 'Montar', desc: 'Corona con el huevo cocido cortado en mitades.', time: '3 min' }
+                        ]
+                    },
+                    {
+                        title: 'Bowl de lentejas rápidas con huevo',
+                        time: 12,
+                        cost: 1.10,
+                        difficulty: 'Baja',
+                        calories: '430 kcal',
+                        tags: ['Hierro y fibra', 'Económico'],
+                        ingredients: ['Lentejas', 'Huevo', 'Tomate', 'Cebolla'],
+                        steps: [
+                            { title: 'Calentar', desc: 'Sofríe cebolla y tomate, luego agrega las lentejas cocidas.', time: '4 min' },
+                            { title: 'Huevos', desc: 'Haz dos espacios y cocina los huevos directamente encima.', time: '5 min' },
+                            { title: 'Servir', desc: 'Condimenta al gusto y acompaña con un vaso de agua.', time: '3 min' }
+                        ]
+                    }
+                ],
+                Viernes: [
+                    {
+                        title: 'Batido nutritivo de avena y plátano',
+                        time: 9,
+                        cost: 1.25,
+                        difficulty: 'Muy baja',
+                        calories: '400 kcal',
+                        tags: ['Recuperación', 'Ultra rápido'],
+                        ingredients: ['Avena', 'Plátano', 'Huevo'],
+                        steps: [
+                            { title: 'Licuar', desc: 'Licúa el plátano con 3 cdas de avena y agua o leche por 30 segundos.', time: '2 min' },
+                            { title: 'Huevos', desc: 'En un sartén prepara 2 huevos revueltos con sal.', time: '4 min' },
+                            { title: 'Servir', desc: 'Sirve junto al batido frío para cerrar la semana con energía.', time: '3 min' }
+                        ]
+                    },
+                    {
+                        title: 'Atún a la plancha con arroz y tomate',
+                        time: 11,
+                        cost: 1.35,
+                        difficulty: 'Muy baja',
+                        calories: '390 kcal',
+                        tags: ['Proteína limpia', 'Bajo costo'],
+                        ingredients: ['Atún', 'Arroz', 'Tomate'],
+                        steps: [
+                            { title: 'Dora el atún', desc: 'Seca el atún en el sartén caliente con un toque de orégano.', time: '4 min' },
+                            { title: 'Calentar arroz', desc: 'Añade el arroz para que absorba el sabor.', time: '4 min' },
+                            { title: 'Emplatar', desc: 'Sirve con rodajas frescas de tomate y sal.', time: '3 min' }
+                        ]
+                    }
+                ]
+            },
+            selectedRecipeIndex: {
+                Lunes: 0,
+                Martes: 0,
+                Miércoles: 0,
+                Jueves: 0,
+                Viernes: 0
+            },
+            currentCookRecipe: null,
+            completedSteps: {},
+            shoppingList: [
+                { id: 1, name: 'Cartón de huevos (12 unid.)', price: 1.80, checked: false },
+                { id: 2, name: '2 latas de atún en agua', price: 2.20, checked: false },
+                { id: 3, name: 'Verduras congeladas', price: 1.50, checked: false },
+                { id: 4, name: 'Avena en hojuelas', price: 1.00, checked: false },
+                { id: 5, name: '1 lb de arroz', price: 0.60, checked: false },
+                { id: 6, name: 'Plátanos / fruta', price: 1.40, checked: false }
+            ],
+            stats: {
+                moneySaved: 18.00,
+                timeSavedMin: 125, // en minutos
+                energyPct: 35,
+                mealsDone: 3
+            },
+            timer: {
+                totalSeconds: 720,
+                remainingSeconds: 720,
+                interval: null,
+                running: false
+            }
+        };
+
+        let state = loadState();
+
+        function loadState() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    return { ...defaultState, ...parsed };
+                }
+            } catch (e) {
+                console.warn('No se pudo leer localStorage:', e);
+            }
+            return JSON.parse(JSON.stringify(defaultState));
+        }
+
+        function saveState() {
+            try {
+                const toSave = {
+                    schedule: state.schedule,
+                    pantry: state.pantry,
+                    filters: state.filters,
+                    selectedRecipeIndex: state.selectedRecipeIndex,
+                    shoppingList: state.shoppingList,
+                    stats: state.stats,
+                    completedSteps: state.completedSteps
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+            } catch (e) {
+                console.warn('No se pudo guardar en localStorage:', e);
+            }
+        }
+
+        function startTimer() {
+            if (state.timer.remainingSeconds <= 0) return;
+            state.timer.running = true;
+            document.getElementById('timer-btn-text').textContent = 'Pausar';
+            document.getElementById('btn-timer-toggle').classList.replace('bg-brand-500', 'bg-accent-500');
+            document.getElementById('btn-timer-toggle').classList.replace('hover:bg-brand-600', 'hover:bg-accent-600');
+
+            state.timer.interval = setInterval(() => {
+                if (state.timer.remainingSeconds > 0) {
+                    state.timer.remainingSeconds--;
+                    updateTimerUI();
+                } else {
+                    pauseTimer();
+                    showToast('¡Tiempo cumplido! Tu comida exprés está lista.');
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            state.timer.running = false;
+            clearInterval(state.timer.interval);
+            document.getElementById('timer-btn-text').textContent = 'Iniciar';
+            document.getElementById('btn-timer-toggle').classList.replace('bg-accent-500', 'bg-brand-500');
+            document.getElementById('btn-timer-toggle').classList.replace('hover:bg-accent-600', 'hover:bg-brand-600');
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            state.timer.remainingSeconds = state.timer.totalSeconds;
+            updateTimerUI();
+        }
+
+        function completeMeal() {
+            pauseTimer();
+            state.stats.mealsDone += 1;
+            state.stats.moneySaved += 3.20; // Ahorro promedio vs almuerzo fuera
+            state.stats.timeSaved += 0.5;
+            state.stats.energyPct = Math.min(100, state.stats.energyPct + 5);
+
+            renderStats();
+            switchTab('impact');
+            showToast('¡Comida registrada! +$3.20 sumados a tu ahorro.');
+        }
+
+        // ==========================================
+        // MÓDULO 1: HORARIO Y DESPENSA
+        // ==========================================
+        function renderSchedule() {
+            const container = document.getElementById('schedule-list');
+            container.innerHTML = state.schedule.map(slot => `
+                <div class="flex items-center justify-between bg-slate-50 border border-slate-100 rounded-xl px-3 py-2.5">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold text-slate-900">${slot.day}</span>
+                            <span class="text-[11px] font-semibold text-accent-600 bg-accent-50 px-2 py-0.5 rounded-md">${slot.start || '12:30'} - ${slot.end || '13:45'}</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">${slot.desc}</p>
+                    </div>
+                    <button onclick="removeScheduleSlot(${slot.id})" class="text-slate-400 hover:text-red-500 p-1 transition" title="Eliminar">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function toggleAddScheduleModal() {
+            const form = document.getElementById('add-schedule-form');
+            form.classList.toggle('hidden');
+        }
+
+        function saveScheduleSlot() {
+            const day = document.getElementById('sched-day').value;
+            const start = document.getElementById('sched-start').value;
+            const end = document.getElementById('sched-end').value;
+            const desc = document.getElementById('sched-desc').value.trim();
+
+            if (!start || !end || !desc) {
+                showToast('Completa la hora inicio, fin y la clase siguiente.');
+                return;
+            }
+
+            state.schedule.push({ id: Date.now(), day, start, end, desc });
+            saveState();
+            renderSchedule();
+            document.getElementById('sched-desc').value = '';
+            toggleAddScheduleModal();
+            showToast(`Hueco libre agregado para el ${day}.`);
+        }
+
+        function removeScheduleSlot(id) {
+            state.schedule = state.schedule.filter(s => s.id !== id);
+            saveState();
+            renderSchedule();
+            showToast('Hueco libre eliminado.');
+        }
+
+        function renderPantry() {
+            const container = document.getElementById('pantry-chips');
+            const activeCount = state.pantry.filter(i => i.active).length;
+            document.getElementById('pantry-count').textContent = `${activeCount} activos`;
+
+            container.innerHTML = state.pantry.map((item, idx) => `
+                <button onclick="toggleIngredient(${idx})" 
+                    class="px-3 py-1.5 rounded-full text-xs font-semibold border transition-all active:scale-95 flex items-center gap-1.5
+                    ${item.active 
+                        ? 'bg-brand-500 text-white border-brand-500 shadow-sm shadow-brand-500/20' 
+                        : 'bg-white text-slate-600 border-slate-200 hover:border-brand-300'}">
+                    <span>${item.active ? '✓' : '+'}</span>
+                    <span>${item.name}</span>
+                </button>
+            `).join('');
+        }
+
+        function toggleIngredient(index) {
+            state.pantry[index].active = !state.pantry[index].active;
+            saveState();
+            renderPantry();
+        }
+
+        function addCustomIngredient() {
+            const input = document.getElementById('new-ingredient-input');
+            const val = input.value.trim();
+            if (!val) return;
+            state.pantry.push({ name: val, active: true });
+            input.value = '';
+            saveState();
+            renderPantry();
+            showToast(`"${val}" agregado a tu despensa.`);
+        }
+        // ==========================================
+        // MÓDULO 2: MENÚ SEMANAL
+        // ==========================================
+        function getSlotForDay(day) {
+            const found = state.schedule.find(s => s.day === day);
+            if (found) return `${found.start} - ${found.end}`;
+            return '12:30 - 13:45 (Sugerido)';
+        }
+
+        function renderMenuCards() {
+            const container = document.getElementById('menu-cards-container');
+            const days = Object.keys(state.recipesPool);
+            const activePantryNames = state.pantry.filter(i => i.active).map(i => i.name.toLowerCase());
+
+            container.innerHTML = days.map(day => {
+                const idx = state.selectedRecipeIndex[day];
+                const recipe = state.recipesPool[day][idx];
+                const slotText = getSlotForDay(day);
+                const matchingIngredients = recipe.ingredients.filter(ing =>
+                    activePantryNames.some(p => p.includes(ing.toLowerCase()) || ing.toLowerCase().includes(p))
+                );
+
+                return `
+                    <div class="bg-white rounded-[20px] p-4 shadow-card border border-slate-100 transition hover:border-brand-200">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold text-slate-900">${day}</span>
+                            <span class="text-[11px] font-semibold text-accent-600 bg-accent-50 px-2.5 py-0.5 rounded-full">
+                                🕒 ${slotText}
+                            </span>
+                        </div>
+
+                        <h3 class="font-display font-bold text-base text-slate-900 leading-snug">
+                            ${recipe.title}
+                        </h3>
+
+                        <div class="flex flex-wrap items-center gap-2 mt-2.5">
+                            <span class="text-[11px] font-bold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-md">
+                                ⏱️ ${recipe.time} min
+                            </span>
+                            <span class="text-[11px] font-bold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-md">
+                                💵 $${recipe.cost.toFixed(2)}
+                            </span>
+                            ${recipe.tags.map(tag => `
+                                <span class="text-[10px] font-medium text-slate-500 border border-slate-200 px-2 py-0.5 rounded-md">${tag}</span>
+                            `).join('')}
+                        </div>
+
+                        <p class="text-[11px] text-slate-500 mt-2.5">
+                            <strong class="text-slate-700">De tu despensa:</strong>
+                            ${matchingIngredients.length > 0 ? matchingIngredients.join(', ') : recipe.ingredients.slice(0, 3).join(', ')}
+                        </p>
+
+                        <div class="flex gap-2 mt-4">
+                            <button onclick="openInCookMode('${day}')" class="flex-1 bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold py-2.5 rounded-xl transition flex items-center justify-center gap-1.5 shadow-sm">
+                                🍳 Cocinar ahora
+                            </button>
+                            <button onclick="rotateRecipe('${day}')" class="px-3 bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold py-2.5 rounded-xl transition" title="Cambiar por otra alternativa rápida">
+                                ↻ Cambiar receta
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function rotateRecipe(day) {
+            const total = state.recipesPool[day].length;
+            state.selectedRecipeIndex[day] = (state.selectedRecipeIndex[day] + 1) % total;
+            saveState();
+            renderMenuCards();
+            showToast(`Receta del ${day} actualizada.`);
+        }
+
+        // ==========================================
+        // MÓDULO 3: COCINA EXPRÉS Y TEMPORIZADOR
+        // ==========================================
+        function openInCookMode(day) {
+            const idx = state.selectedRecipeIndex[day];
+            const recipe = state.recipesPool[day][idx];
+            state.currentCookRecipe = { day, ...recipe };
+            const recipeKey = `${day}_${idx}`;
+
+            document.getElementById('cook-day-badge').textContent = `${day} • ${getSlotForDay(day)}`;
+            document.getElementById('cook-cost-badge').textContent = `$${recipe.cost.toFixed(2)}`;
+            document.getElementById('cook-title').textContent = recipe.title;
+            document.getElementById('cook-time-label').textContent = `${recipe.time} min`;
+            document.getElementById('cook-calories-label').textContent = `🔥 ${recipe.calories}`;
+
+            // Renderizar ingredientes
+            document.getElementById('cook-ingredients').innerHTML = recipe.ingredients.map(ing => `
+                <li class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-500 shrink-0"></span>
+                    <span>${ing}</span>
+                </li>
+            `).join('');
+
+            // Renderizar pasos interactivos con checkboxes
+            document.getElementById('cook-steps').innerHTML = recipe.steps.map((step, i) => {
+                const isDone = state.completedSteps[`${recipeKey}_${i}`] || false;
+                return `
+                    <div>
+                        <input type="checkbox" id="step-${recipeKey}-${i}" class="custom-checkbox sr-only" ${isDone ? 'checked' : ''} onchange="toggleCookStep('${recipeKey}', ${i})">
+                        <label for="step-${recipeKey}-${i}" class="flex gap-3 items-start cursor-pointer select-none">
+                            <div class="check-box w-5 h-5 rounded-md border-2 border-slate-300 flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+                                <svg class="check-icon w-3 h-3 text-white opacity-0 transform scale-50 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-center justify-between">
+                                    <p class="item-text text-xs font-bold text-slate-900 transition-colors">${step.title}</p>
+                                    <span class="text-[10px] font-bold text-accent-600 bg-accent-50 px-2 py-0.5 rounded-md">${step.time}</span>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">${step.desc}</p>
+                            </div>
+                        </label>
+                    </div>
+                `;
+            }).join('');
+
+            // Configurar temporizador
+            pauseTimer();
+            state.timer.totalSeconds = recipe.time * 60;
+            state.timer.remainingSeconds = recipe.time * 60;
+            updateTimerUI();
+
+            switchTab('cook');
+        }
+
+        function toggleCookStep(recipeKey, stepIdx) {
+            const key = `${recipeKey}_${stepIdx}`;
+            state.completedSteps[key] = !state.completedSteps[key];
+            saveState();
+        }
+        function completeMeal() {
+            pauseTimer();
+            const recipeCost = state.currentCookRecipe ? state.currentCookRecipe.cost : 1.20;
+            const savedThisMeal = Math.max(0.50, 3.50 - recipeCost); // vs comer fuera a $3.50
+
+            state.stats.mealsDone += 1;
+            state.stats.moneySaved += savedThisMeal;
+            state.stats.timeSavedMin += 25; // +25 min ahorrados
+            state.stats.energyPct = Math.min(100, state.stats.energyPct + 5);
+
+            saveState();
+            renderStats();
+            switchTab('impact');
+            showToast(`¡Completado! +$${savedThisMeal.toFixed(2)} y +25 min sumados a tu bienestar.`);
+        }
+
+        // ==========================================
+        // MÓDULO 4: COMPRAS Y BIENESTAR
+        // ==========================================
+        function renderStats() {
+            const hrs = (state.stats.timeSavedMin / 60).toFixed(1);
+            document.getElementById('stat-money-saved').textContent = `$${state.stats.moneySaved.toFixed(2)}`;
+            document.getElementById('stat-time-saved').textContent = `${hrs} hrs`;
+            document.getElementById('stat-energy-pct').textContent = `+${state.stats.energyPct}%`;
+            document.getElementById('stat-meals-done').textContent = state.stats.mealsDone;
+            const barWidth = Math.min(100, 45 + state.stats.energyPct);
+            document.getElementById('stat-energy-bar').style.width = `${barWidth}%`;
+        }
+
+        function renderShoppingList() {
+            const container = document.getElementById('shopping-list-container');
+            let total = 0;
+            let remaining = 0;
+
+            container.innerHTML = state.shoppingList.map(item => {
+                total += item.price;
+                if (!item.checked) remaining += item.price;
+
+                return `
+                    <div class="flex items-center justify-between gap-2">
+                        <input type="checkbox" id="shop-${item.id}" class="custom-checkbox sr-only" ${item.checked ? 'checked' : ''} onchange="toggleShoppingItem(${item.id})">
+                        <label for="shop-${item.id}" class="flex-1 flex items-center justify-between cursor-pointer py-1.5 select-none">
+                            <div class="flex items-center gap-3">
+                                <div class="check-box w-5 h-5 rounded-md border-2 border-slate-300 flex items-center justify-center transition-colors">
+                                    <svg class="check-icon w-3 h-3 text-white opacity-0 transform scale-50 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                                </div>
+                                <span class="item-text text-xs font-medium text-slate-700 transition-colors">${item.name}</span>
+                            </div>
+                            <span class="text-xs font-bold text-slate-900">$${item.price.toFixed(2)}</span>
+                        </label>
+                        <button onclick="removeShoppingItem(${item.id})" class="text-slate-300 hover:text-red-500 p-1 transition" title="Eliminar">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('shopping-total').textContent = `$${total.toFixed(2)}`;
+            document.getElementById('shopping-remaining').textContent = `$${remaining.toFixed(2)}`;
+        }
+
+        function toggleShoppingItem(id) {
+            const item = state.shoppingList.find(i => i.id === id);
+            if (item) {
+                item.checked = !item.checked;
+                saveState();
+                renderShoppingList();
+            }
+        }
+
+        function addShoppingItem() {
+            const nameInput = document.getElementById('new-shop-name');
+            const priceInput = document.getElementById('new-shop-price');
+            const name = nameInput.value.trim();
+            const price = parseFloat(priceInput.value);
+
+            if (!name || isNaN(price) || price <= 0) {
+                showToast('Ingresa un producto y un precio válido.');
+                return;
+            }
+
+            state.shoppingList.push({ id: Date.now(), name, price, checked: false });
+            nameInput.value = '';
+            priceInput.value = '';
+            saveState();
+            renderShoppingList();
+            showToast(`"${name}" agregado a tu lista.`);
+        }
+
+        function removeShoppingItem(id) {
+            state.shoppingList = state.shoppingList.filter(i => i.id !== id);
+            saveState();
+            renderShoppingList();
+        }
+
+        function showWeeklyMotivation() {
+            const hrs = (state.stats.timeSavedMin / 60).toFixed(1);
+            document.getElementById('motivation-text').innerHTML = 
+                `Esta semana lograste evitar comida chatarra entre clases, ahorrando <strong>$${state.stats.moneySaved.toFixed(2)}</strong> y recuperando <strong>${hrs} horas</strong> para estudiar Derecho o descansar mejor.`;
+            document.getElementById('motivation-modal').classList.remove('hidden');
+        }
+
+        function closeMotivationModal() {
+            document.getElementById('motivation-modal').classList.add('hidden');
+        }
+
+        // Inicialización
+        window.onload = function() {
+            renderSchedule();
+            renderPantry();
+            renderMenuCards();
+            renderShoppingList();
+            renderStats();
+            openInCookMode('Lunes');
+            switchTab('home'); // Iniciar en la pantalla de Inicio/Configuración
+        };
+    </script>
+</body>
+</html>
